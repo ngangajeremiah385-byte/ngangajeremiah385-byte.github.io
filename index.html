@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Gracey ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(135deg,#ff4b91,#ff8fb1,#ffd6e8);
+    overflow:hidden;
+}
+.container{
+    text-align:center;
+    color:white;
+    z-index:2;
+}
+h1{
+    font-size:4rem;
+    animation:fadeIn 2s ease-in-out;
+}
+h2{
+    margin-top:15px;
+    font-size:2rem;
+    animation:pulse 2s infinite;
+}
+p{
+    margin-top:20px;
+    font-size:1.2rem;
+}
+.heart{
+    position:absolute;
+    color:#fff;
+    animation:float 8s linear infinite;
+    opacity:.7;
+}
+
+@keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(30px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh) rotate(0deg);
+        opacity:0;
+    }
+    20%{opacity:1;}
+    to{
+        transform:translateY(-10vh) rotate(360deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>❤️ I LOVE YOU ❤️</h1>
+    <h2>Gracey 💖</h2>
+    <p>
+        Every heartbeat reminds me how lucky I am to have you.<br>
+        You are my peace, my happiness, and my favorite person.<br><br>
+        <strong>Forever yours. ❤️</strong>
+    </p>
+</div>
+
+<script>
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(20+Math.random()*40)+"px";
+    heart.style.animationDuration=(4+Math.random()*5)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),9000);
+}
+
+setInterval(createHeart,250);
+</script>
+
+</body>
+</html>
